@@ -45,7 +45,7 @@ Everything here is generated from the Fusion v5.1 model, so dimensions, masses a
 | `imu_link` | Phone centre (the real IMU position inside the phone is not published [I]) | Core Motion device frame: x = device right = +Z robot, y = device top = −Y robot, z = out of the screen = +X robot. Feed raw Core Motion vectors in this frame |
 | `rear_camera_1/2/3_link` + `_optical_frame` | Lens centres from Apple's iPhone 15 Pro drawing ("REAR CAMERA 1/2/3") | link x looks −X (backward); optical frame z forward, x right, y down |
 | `lidar_link` + `_optical_frame` | Apple drawing "REAR SENSOR" (LiDAR) | Looks −X |
-| `front_camera_link` + `_optical_frame` | TrueDepth camera, Dynamic Island centre (±5 mm) [I] | Looks +X |
+| `front_camera_link` + `_optical_frame` | Front (TrueDepth) camera at the right-hand end of the Dynamic Island seen from the screen (Face ID parts are at the left end); ±2 mm [I] | Looks +X |
 
 The phone sits landscape, screen forward, with the Dynamic Island toward the robot's right (−Y). That puts the rear cameras and the LiDAR facing **backward**.
 

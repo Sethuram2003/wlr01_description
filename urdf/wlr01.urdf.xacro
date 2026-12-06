@@ -364,12 +364,12 @@
     <child link="lidar_optical_frame"/>
     <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
   </joint>
-  <!-- TrueDepth camera inside the Dynamic Island (island centre used, +-5 mm) [I]; looks +X -->
+  <!-- front (TrueDepth) camera: right-hand end of the Dynamic Island seen from the screen side (Face ID parts are at the left end), island z 225-245.7, +-2 mm [I]; looks +X -->
   <link name="front_camera_link"/>
   <joint name="front_camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="front_camera_link"/>
-    <origin xyz="0.0042 -0.06865 0.07835" rpy="0 0 0"/>
+    <origin xyz="0.0042 -0.06865 0.0856" rpy="0 0 0"/>
   </joint>
   <link name="front_camera_optical_frame"/>
   <joint name="front_camera_optical_frame_joint" type="fixed">
