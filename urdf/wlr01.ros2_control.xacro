@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!-- WLR-01 v5.1 ros2_control block (hand-written; included by wlr01.urdf.xacro).
+     mode = mock  : mock_components/GenericSystem (no hardware, for RViz / controller tests)
+     mode = isaac : topic_based_ros2_control/TopicBasedSystem, bridged to Isaac Sim's joint command/state topics
+     Real robot: the iPhone app talks to the ESP32-S3 directly (protocol/PROTOCOL.md); there is no ROS hardware
+     plugin for the real robot yet. Command interfaces match the real actuators: legs = position (ST3215 position
+     mode), wheels = velocity (SimpleFOC velocity mode). Leg initial values = nominal stance (hip-to-axle 115 mm). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="wlr01_leg_joint" params="name initial">
+    <joint name="${name}">
+      <command_interface name="position">
+        <param name="min">${-pi}</param>
+        <param name="max">${pi}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">${initial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="wlr01_wheel_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="velocity">
+        <param name="min">-30.0</param>
+        <param name="max">30.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="wlr01_ros2_control" params="mode">
+    <ros2_control name="wlr01_system" type="system">
+      <hardware>
+        <xacro:if value="${mode == 'mock'}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:if value="${mode == 'isaac'}">
+          <plugin>topic_based_ros2_control/TopicBasedSystem</plugin>
+          <param name="joint_commands_topic">/isaac_joint_commands</param>
+          <param name="joint_states_topic">/isaac_joint_states</param>
+          <param name="sum_wrapped_joint_states">true</param>
+        </xacro:if>
+      </hardware>
+      <!-- order = servo IDs 1..4, then the wheels (same order the policy uses) -->
+      <xacro:wlr01_leg_joint name="left_hip_joint" initial="0.8278"/>
+      <xacro:wlr01_leg_joint name="left_knee_joint" initial="1.6556"/>
+      <xacro:wlr01_leg_joint name="right_hip_joint" initial="0.8278"/>
+      <xacro:wlr01_leg_joint name="right_knee_joint" initial="1.6556"/>
+      <xacro:wlr01_wheel_joint name="left_wheel_joint"/>
+      <xacro:wlr01_wheel_joint name="right_wheel_joint"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

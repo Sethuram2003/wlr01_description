@@ -1,0 +1,21 @@
+# WLR-01 v5.1 controllers for the mock / Isaac ros2_control system (not used on the real robot: the iPhone app
+# drives the ESP32 directly). 100 Hz = the policy rate.
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    leg_position_controller:
+      type: forward_command_controller/ForwardCommandController
+    wheel_velocity_controller:
+      type: forward_command_controller/ForwardCommandController
+
+leg_position_controller:
+  ros__parameters:
+    joints: [left_hip_joint, left_knee_joint, right_hip_joint, right_knee_joint]
+    interface_name: position
+
+wheel_velocity_controller:
+  ros__parameters:
+    joints: [left_wheel_joint, right_wheel_joint]
+    interface_name: velocity

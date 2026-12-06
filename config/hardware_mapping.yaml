@@ -1,0 +1,47 @@
+# WLR-01 v5.1: URDF joint <-> real actuator mapping. Read by the iPhone app / ESP32 setup tools, not by ROS.
+# ST3215: 4096 counts per turn (651.899 counts/rad), sign-magnitude (bit 15) speeds, position mode.
+# q = 0 (leg straight down) = count 2048 by assembly (DIMENSIONS.md section 2). direction = +1 if the servo count
+# increases when q increases, -1 otherwise. MEASURE each joint on the bench and fix direction / zero_count below;
+# the left and right servos are mirror-mounted, so expect opposite signs per side.
+servo_bus: {uart: UART1, baud: 1000000, tx_gpio: 21, rx_gpio: 47, dir_gpio: 14}
+counts_per_rad: 651.8986
+joints:
+  left_hip_joint:
+    servo_id: 1
+    zero_count: 2048        # MEASURE (calibration file on the phone)
+    direction: 1            # MEASURE
+    urdf_limits_rad: [-0.7854, 2.5307]
+    eeprom_limits_counts_if_direction_+1: [1536, 3698]   # min angle reg 9 / max angle reg 11
+    eeprom_limits_counts_if_direction_-1: [398, 2560]
+  left_knee_joint:
+    servo_id: 2
+    zero_count: 2048        # MEASURE (calibration file on the phone)
+    direction: 1            # MEASURE
+    urdf_limits_rad: [0.0000, 2.4435]
+    eeprom_limits_counts_if_direction_+1: [2048, 3641]   # min angle reg 9 / max angle reg 11
+    eeprom_limits_counts_if_direction_-1: [455, 2048]
+  right_hip_joint:
+    servo_id: 3
+    zero_count: 2048        # MEASURE (calibration file on the phone)
+    direction: 1            # MEASURE
+    urdf_limits_rad: [-0.7854, 2.5307]
+    eeprom_limits_counts_if_direction_+1: [1536, 3698]   # min angle reg 9 / max angle reg 11
+    eeprom_limits_counts_if_direction_-1: [398, 2560]
+  right_knee_joint:
+    servo_id: 4
+    zero_count: 2048        # MEASURE (calibration file on the phone)
+    direction: 1            # MEASURE
+    urdf_limits_rad: [0.0000, 2.4435]
+    eeprom_limits_counts_if_direction_+1: [2048, 3641]   # min angle reg 9 / max angle reg 11
+    eeprom_limits_counts_if_direction_-1: [455, 2048]
+  left_wheel_joint:
+    driver: SimpleFOC Mini L (MCPWM0: IN1-3 GPIO 4/5/6, EN GPIO 7)
+    encoder: MT6701 SSI, CS GPIO 15 (CLK 12, DO 13 shared)
+    direction: 1            # MEASURE: + must roll the robot forward
+    pole_pairs: 11
+  right_wheel_joint:
+    driver: SimpleFOC Mini R (MCPWM1: IN1-3 GPIO 39/40/41, EN GPIO 42)
+    encoder: MT6701 SSI, CS GPIO 2 (CLK 12, DO 13 shared)
+    direction: -1           # MEASURE: mirrored motor; + must roll the robot forward
+    pole_pairs: 11
+nominal_stance_rad: {hip: 0.8278, knee: 1.6556}   # hip-to-axle 115 mm, wheel under the hip

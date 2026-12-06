@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>wlr01_description</name>
+  <version>0.5.1</version>
+  <description>
+    Robot description of WLR-01 v5.1: a two-wheeled legged robot (serial legs, 4x ST3215 hip/knee servos,
+    2x GM5208 wheel motors) with an iPhone 15 Pro as its head and only computer. URDF/xacro generated from the
+    Fusion CAD model with CAD-derived masses and inertias, visual meshes, ros2_control (mock or Isaac Sim topics),
+    sensor frames for the phone IMU, cameras and LiDAR, RViz launch files.
+  </description>
+  <maintainer email="user@example.com">WLR-01 maintainer</maintainer>
+  <license>Proprietary (private project, not for distribution)</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>forward_command_controller</exec_depend>
+  <exec_depend>ros2_control</exec_depend>
+  <exec_depend>ros2_controllers</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>liburdfdom-tools</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
